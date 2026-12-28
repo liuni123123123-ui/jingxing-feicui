@@ -88,6 +88,16 @@ figcaption{background:var(--card);color:var(--sub);font-size:13.5px;line-height:
 .look{background:#EEF3EF;border:1px dashed #9DB5A6;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14.5px}
 .look b{color:var(--jade-d)}
 .hintp{margin:0 0 6px;font-size:14px;color:var(--sub)}
+
+nav{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 10px;overflow:visible!important}
+nav button{background:#fff;color:var(--sub);border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:14px;line-height:1.2}
+nav button.on{background:var(--jade);color:#fff;border-color:var(--jade);font-weight:700}
+nav button[data-t=am],nav button[data-t=pm]{background:#FBF6EC;border-color:#E2CFA8;color:#7A5C2E}
+nav button[data-t=am].on,nav button[data-t=pm].on{background:var(--gold);color:#fff}
+main section[id]{display:none}
+main section[id].show{display:block}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:18px 0 6px}
+.pager button{flex:1}
 </style>
 </head>
 <body>
@@ -96,13 +106,13 @@ figcaption{background:var(--card);color:var(--sub);font-size:13.5px;line-height:
   <p>宝玉石2601班 · 认识实习 · 2026年12月29日</p>
   <div class="chips"><span class="chip">9:00—11:30 市场考察</span><span class="chip">11:30 统一乘车返校</span></div>
 </header>
-<nav id="nav"><a href="#c1">概述</a><a href="#c2">玉文化</a><a href="#c3">识别</a><a href="#c4">设计</a><a href="#c5">质量价格</a><a href="#c6">A/B/C货</a><a href="#c7">相似玉</a><a href="#c8">交易</a><a href="#am">上午记录</a><a href="#pm">下午报告</a></nav>
+<nav id="nav"><button type="button" data-t="c1">概述</button><button type="button" data-t="c2">玉文化</button><button type="button" data-t="c3">识别</button><button type="button" data-t="c4">设计</button><button type="button" data-t="c5">质量价格</button><button type="button" data-t="c6">A/B/C货</button><button type="button" data-t="c7">相似玉</button><button type="button" data-t="c8">交易</button><button type="button" data-t="am">上午记录</button><button type="button" data-t="pm">下午报告</button></nav>
 <main>
 <div class="card warn">
   <b>今天的身份是“调研学生”，不是买家。</b>不还价、不承诺购买；先征得店家同意再拍照；看货时把东西放在柜台或软垫上，不从别人手里直接接货。11:30准时到集合点。
 </div>
 
-<div class="card">本手册按课程《翡翠交易与评估》（中国地质大学（武汉））的八章内容整理，配图均来自课程图示。<b>出发前</b>先浏览第3、5、6、8章，<b>上午在市场</b>边看边做调研记录，<b>下午回校</b>写实习报告。点图片可以放大。</div><section id="c1"><div class="chap">第1章</div><h2><span class="n">1</span>概述：翡翠生意难在哪</h2>
+<section id="c1"><div class="chap">第1章</div><h2><span class="n">1</span>概述：翡翠生意难在哪</h2>
 <div class="card"><p>翡翠买卖历来靠师傅带徒弟，外行人很难入门。课程把难处归纳为五点：</p>
 <ol><li><b>入行难</b>：行内知识多靠口传，没人引路就要靠一次次“交学费”积累经验。</li>
 <li><b>辨别真假难</b>：长得像翡翠的玉石很多，还有B货、C货，市场上又不能用仪器，只能凭肉眼。</li>
@@ -190,11 +200,11 @@ figcaption{background:var(--card);color:var(--sub);font-size:13.5px;line-height:
 <li><b>冷眼观炝色</b>：第一眼感觉不对，就宁可放弃。</li>
 <li><b>无绺不雕花</b>：雕花的地方下面可能藏着裂纹或杂质，要重点看。</li></ul></div><div class="figs"><figure><img loading="lazy" src="img/c08_s005.jpg" alt="翡翠成品批发市场的交易场景"><figcaption>翡翠成品批发市场的交易场景</figcaption></figure><figure><img loading="lazy" src="img/c08_s054.jpg" alt="看货：了解供求、了解行情，更要看毛病"><figcaption>看货：了解供求、了解行情，更要看毛病</figcaption></figure><figure><img loading="lazy" src="img/c08_s020.jpg" alt="“对桩吗？”——货主问你喜不喜欢这件货"><figcaption>“对桩吗？”——货主问你喜不喜欢这件货</figcaption></figure><figure><img loading="lazy" src="img/c08_s032.jpg" alt="看货时失手摔断的手镯：所以要“玉不过手”"><figcaption>看货时失手摔断的手镯：所以要“玉不过手”</figcaption></figure><figure><img loading="lazy" src="img/c08_s038.jpg" alt="同一只手镯：自然光下（左）与灯光下（右）差别明显"><figcaption>同一只手镯：自然光下（左）与灯光下（右）差别明显</figcaption></figure><figure><img loading="lazy" src="img/c08_s041.jpg" alt="B货特征：底色非常干净，颜色发散没有色根"><figcaption>B货特征：底色非常干净，颜色发散没有色根</figcaption></figure><figure><img loading="lazy" src="img/c08_s048.jpg" alt="批量采购：一手货里常搭配吸引眼球的货和有毛病的货"><figcaption>批量采购：一手货里常搭配吸引眼球的货和有毛病的货</figcaption></figure><figure><img loading="lazy" src="img/c08_s064.jpg" alt="翡翠原石"><figcaption>翡翠原石</figcaption></figure></div><div class="card tip"><b>调研时这样问：</b>“老板您好，我们是宝玉石专业的学生，在做市场调研，想请教一下这类手镯/挂件大概是什么价位？主要是什么种？”——说明身份、只问价位区间，不讨价还价。</div></section>
 <!-- 7 -->
-<section id="task"><div class="chap">实践</div><h2><span class="n">9</span>考察任务</h2>
-<div class="card">任务分两段：<b>上午在市场</b>边看边记，<b>下午回校</b>整理成实习报告。填写内容会自动保存在你的手机浏览器里（换手机、清除浏览器数据会丢失，回校前不要清理）。
+<section id="am"><div class="chap">实践</div><h2><span class="n">☀</span>上午：市场实时调研记录</h2>
+<div class="card">上午在市场边看边记，下午回校在“下午报告”里整理成实习报告。填写内容会自动保存在你的手机浏览器里（换手机、清除浏览器数据会丢失，回校前不要清理）。
 <div class="progress"><i id="bar"></i></div><div id="ptext" style="font-size:13px;color:var(--sub)"></div></div>
 
-<h3 id="am">☀️ 上午 9:00—11:30　市场实时调研记录</h3>
+<p style="margin:0 0 6px;color:var(--sub)">时间：9:00—11:30，地点：景星花鸟市场</p>
 <div class="card tip" style="margin-top:0">11:20停止调研，11:30准时到集合点乘车。拍照前先征得店家同意，照片编号记在备注里。</div>
 <div class="task">
     <h3>任务一　市场概况 <span class="badge">9:00—9:30</span></h3>
@@ -244,7 +254,8 @@ figcaption{background:var(--card);color:var(--sub);font-size:13.5px;line-height:
 <div class="btns"><button type="button" id="genAm">生成上午调研记录</button></div>
 </div>
 
-<h3 id="pm">📝 下午 14:00—17:00　回校撰写实习报告</h3>
+</section>
+<section id="pm"><div class="chap">实践</div><h2><span class="n">✎</span>下午：回校撰写实习报告</h2><p style="margin:0 0 6px;color:var(--sub)">时间：14:00—17:00，地点：学校</p>
 <div class="card" style="margin-top:0">按下面的提纲写，每部分参考提示和上午的记录。点“生成实习报告草稿”，系统会把上午的记录和下面写的内容拼成一份草稿，复制后再修改完善，按要求提交。</div>
 <div class="task">
 <h3>一、实习概况</h3>
@@ -330,10 +341,10 @@ figcaption{background:var(--card);color:var(--sub);font-size:13.5px;line-height:
   if(!S.n)S.n=3; for(var i=0;i<S.n;i++)addItem(i);
   document.getElementById('addItem').onclick=function(){addItem(S.n);S.n++;save()};
 
-  bind(document.getElementById('task'));
+  bind(document.getElementById('am'));bind(document.getElementById('pm'));
 
   function progress(){
-    var cks=document.querySelectorAll('#task input[type=checkbox]'),done=0;
+    var cks=document.querySelectorAll('#am input[type=checkbox]'),done=0;
     cks.forEach(function(c){if(c.checked)done++});
     var pr=0;for(var i=0;i<S.n;i++)if(S['i'+i+'pr'])pr++;
     var tot=cks.length+3,got=done+Math.min(pr,3);
@@ -378,12 +389,19 @@ figcaption{background:var(--card);color:var(--sub);font-size:13.5px;line-height:
   var lb=document.getElementById('lb');
   document.querySelectorAll('figure').forEach(function(f){f.addEventListener('click',function(){lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('p').textContent=f.querySelector('figcaption').textContent;lb.style.display='flex'})});
   lb.addEventListener('click',function(){lb.style.display='none'});
-  // nav highlight
-  var links=document.querySelectorAll('nav a');
-  window.addEventListener('scroll',function(){
-    var cur='';document.querySelectorAll('section[id]').forEach(function(s){if(s.getBoundingClientRect().top<120)cur=s.id});
-    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
-  },{passive:true});
+  // tabs
+  var order=["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "am", "pm"], btns=document.querySelectorAll('nav button');
+  order.forEach(function(id,k){var sec=document.getElementById(id);var p=document.createElement('div');p.className='pager';
+    p.innerHTML=(k>0?'<button type="button" class="ghost" data-go="'+order[k-1]+'">← 上一部分</button>':'<span></span>')+(k<order.length-1?'<button type="button" data-go="'+order[k+1]+'">下一部分 →</button>':'<span></span>');
+    sec.appendChild(p)});
+  function go(id,scroll){document.querySelectorAll('main section[id]').forEach(function(x){x.classList.toggle('show',x.id===id)});
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.t===id)});
+    try{localStorage.setItem(KEY+'-tab',id)}catch(e){}
+    if(scroll){var t=document.querySelector('main').getBoundingClientRect().top+window.scrollY-document.getElementById('nav').offsetHeight-6;window.scrollTo(0,Math.max(0,t))}}
+  btns.forEach(function(b){b.onclick=function(){go(b.dataset.t,true)}});
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)go(g.dataset.go,true)});
+  var start='c1';try{start=localStorage.getItem(KEY+'-tab')||'c1'}catch(e){}
+  if(order.indexOf(start)<0)start='c1'; go(start,false);
 })();
 </script>
 </body>
