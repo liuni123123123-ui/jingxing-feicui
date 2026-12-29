@@ -98,6 +98,8 @@ main section[id]{display:none}
 main section[id].show{display:block}
 .pager{display:flex;justify-content:space-between;gap:10px;margin:18px 0 6px}
 .pager button{flex:1}
+button.fs{background:#3370FF}
+.fsbox{display:none;margin-top:10px;background:#EEF3FF;border:1px solid #BFD0FF;border-radius:10px;padding:10px 12px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -251,7 +253,8 @@ main section[id].show{display:block}
 <textarea data-k="amNote" placeholder="听到的行话、店家的介绍、让你意外的发现……"></textarea>
 </div>
 <div class="card">
-<div class="btns"><button type="button" id="genAm">生成上午调研记录</button></div>
+<div class="row"><div><label>姓名</label><input type="text" data-k="name"></div><div><label>学号</label><input type="text" data-k="sid"></div></div>
+<div class="btns"><button type="button" id="genAm">生成上午调研记录</button><button type="button" class="fs" data-kind="上午调研记录">提交</button></div>
 </div>
 
 </section>
@@ -290,11 +293,11 @@ main section[id].show{display:block}
 <div class="card">
 <div class="row"><div><label>姓名</label><input type="text" data-k="name"></div><div><label>学号</label><input type="text" data-k="sid"></div></div>
 <div class="btns">
-<button type="button" id="gen">生成实习报告草稿</button>
+<button type="button" id="gen">生成实习报告草稿</button><button type="button" class="fs" data-kind="实习报告">提交</button>
 <button type="button" class="ghost" id="clear">清空重填</button>
 </div>
 <textarea id="out" style="display:none;min-height:240px;margin-top:10px" readonly></textarea>
-<div class="btns" id="copyRow" style="display:none"><button type="button" id="copy">复制</button></div>
+<div class="btns" id="copyRow" style="display:none"><button type="button" id="copy">复制</button></div><div class="fsbox" id="fsbox"></div>
 </div>
 </section>
 
@@ -320,7 +323,7 @@ main section[id].show{display:block}
     root.querySelectorAll('[data-k]').forEach(function(el){
       var k=el.getAttribute('data-k');
       if(el.type==='checkbox'){el.checked=!!S[k];el.addEventListener('change',function(){S[k]=el.checked;save()})}
-      else{if(S[k]!=null)el.value=S[k];el.addEventListener('input',function(){S[k]=el.value;save()})}
+      else{if(S[k]!=null)el.value=S[k];el.addEventListener('input',function(){S[k]=el.value;document.querySelectorAll('[data-k="'+k+'"]').forEach(function(o){if(o!==el)o.value=el.value});save()})}
     });
   }
 
@@ -389,6 +392,25 @@ main section[id].show{display:block}
   var lb=document.getElementById('lb');
   document.querySelectorAll('figure').forEach(function(f){f.addEventListener('click',function(){lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('p').textContent=f.querySelector('figcaption').textContent;lb.style.display='flex'})});
   lb.addEventListener('click',function(){lb.style.display='none'});
+
+  // ---- 飞书提交 ----
+  var FEISHU_FORM='https://my.feishu.cn/share/base/form/shrc6yCqWTM4PiQ1wa7Q7DFhyDh';  // 飞书多维表格表单分享链接
+  function copyText(t){var ta=document.getElementById('out');ta.value=t;ta.style.display='block';ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}return ok}
+  document.querySelectorAll('button.fs').forEach(function(b){b.onclick=function(){
+    var kind=b.dataset.kind;
+    if(!S.name){toast('请先在按钮上方填写姓名和学号');return}
+    (kind==='实习报告'?document.getElementById('gen'):document.getElementById('genAm')).click();
+    var text=document.getElementById('out').value; copyText(text);
+    var box=document.getElementById('fsbox');
+    if(!FEISHU_FORM){box.style.display='block';box.innerHTML='老师还没有设置飞书表单链接。内容已复制，请先保存好。';return}
+    var u=FEISHU_FORM+(FEISHU_FORM.indexOf('?')<0?'?':'&')+'prefill_'+encodeURIComponent('姓名')+'='+encodeURIComponent(S.name||'')+'&prefill_'+encodeURIComponent('学号')+'='+encodeURIComponent(S.sid||'')+'&prefill_'+encodeURIComponent('类型')+'='+encodeURIComponent(kind);
+    var c='&prefill_'+encodeURIComponent('内容')+'='+encodeURIComponent(text), full=(u+c).length<7000;
+    if(full)u+=c;
+    box.style.display='block';
+    box.innerHTML='✅ 正在打开飞书表单，'+(full?'内容已自动填好，':'请在“内容”一栏<b>长按→粘贴</b>（已复制），')+'可上传照片，最后点表单底部的“提交”。<br>没有自动打开？<a href="'+u+'" target="_blank" rel="noopener">点这里打开飞书表单</a>';
+    window.open(u,'_blank');
+  }});
   // tabs
   var order=["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "am", "pm"], btns=document.querySelectorAll('nav button');
   order.forEach(function(id,k){var sec=document.getElementById(id);var p=document.createElement('div');p.className='pager';
