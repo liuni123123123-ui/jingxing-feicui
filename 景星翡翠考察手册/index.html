@@ -254,7 +254,7 @@ button.fs{background:#3370FF}
 </div>
 <div class="card">
 <div class="row"><div><label>姓名</label><input type="text" data-k="name"></div><div><label>学号</label><input type="text" data-k="sid"></div></div>
-<div class="btns"><button type="button" id="genAm">生成上午调研记录</button><button type="button" class="fs" data-kind="上午调研记录">提交</button></div>
+<div class="btns"><button type="button" id="genAm" style="display:none">生成上午调研记录</button><button type="button" class="fs" data-kind="上午调研记录">生成上午调研记录并提交</button></div><div class="fsbox" id="fsboxAm"></div>
 </div>
 
 </section>
@@ -293,7 +293,7 @@ button.fs{background:#3370FF}
 <div class="card">
 <div class="row"><div><label>姓名</label><input type="text" data-k="name"></div><div><label>学号</label><input type="text" data-k="sid"></div></div>
 <div class="btns">
-<button type="button" id="gen">生成实习报告草稿</button><button type="button" class="fs" data-kind="实习报告">提交</button>
+<button type="button" id="gen" style="display:none">生成实习报告草稿</button><button type="button" class="fs" data-kind="实习报告">生成实习报告并提交</button>
 <button type="button" class="ghost" id="clear">清空重填</button>
 </div>
 <textarea id="out" style="display:none;min-height:240px;margin-top:10px" readonly></textarea>
@@ -402,7 +402,7 @@ button.fs{background:#3370FF}
     if(!S.name){toast('请先在按钮上方填写姓名和学号');return}
     (kind==='实习报告'?document.getElementById('gen'):document.getElementById('genAm')).click();
     var text=document.getElementById('out').value; copyText(text);
-    var box=document.getElementById('fsbox');
+    var box=document.getElementById(kind==='实习报告'?'fsbox':'fsboxAm');
     if(!FEISHU_FORM){box.style.display='block';box.innerHTML='老师还没有设置飞书表单链接。内容已复制，请先保存好。';return}
     var u=FEISHU_FORM+(FEISHU_FORM.indexOf('?')<0?'?':'&')+'prefill_'+encodeURIComponent('姓名')+'='+encodeURIComponent(S.name||'')+'&prefill_'+encodeURIComponent('学号')+'='+encodeURIComponent(S.sid||'')+'&prefill_'+encodeURIComponent('类型')+'='+encodeURIComponent(kind);
     var c='&prefill_'+encodeURIComponent('内容')+'='+encodeURIComponent(text), full=(u+c).length<7000;
