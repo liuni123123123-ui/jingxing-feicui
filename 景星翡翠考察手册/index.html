@@ -393,23 +393,25 @@ button.fs{background:#3370FF}
   document.querySelectorAll('figure').forEach(function(f){f.addEventListener('click',function(){lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('p').textContent=f.querySelector('figcaption').textContent;lb.style.display='flex'})});
   lb.addEventListener('click',function(){lb.style.display='none'});
 
-  // ---- 飞书提交 ----
-  var FEISHU_FORM='https://my.feishu.cn/share/base/form/shrc6yCqWTM4PiQ1wa7Q7DFhyDh';  // 飞书多维表格表单分享链接
-  function copyText(t){var ta=document.getElementById('out');ta.value=t;ta.style.display='block';ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  // ---- 飞书提交（群机器人） ----
+  var FEISHU_HOOK='https://open.feishu.cn/open-apis/bot/v2/hook/82c8f514-53b4-4e15-85e4-8f8aab79fe29';
+  function copyText(t){var ta=document.getElementById('out');ta.value=t;var ok=false;try{ta.select();ok=document.execCommand('copy')}catch(e){}
     if(navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}return ok}
   document.querySelectorAll('button.fs').forEach(function(b){b.onclick=function(){
     var kind=b.dataset.kind;
-    if(!S.name){toast('请先在按钮上方填写姓名和学号');return}
+    if(!S.name||!S.sid){toast('请先在按钮上方填写姓名和学号');return}
     (kind==='实习报告'?document.getElementById('gen'):document.getElementById('genAm')).click();
-    var text=document.getElementById('out').value; copyText(text);
+    var text=document.getElementById('out').value;
     var box=document.getElementById(kind==='实习报告'?'fsbox':'fsboxAm');
-    if(!FEISHU_FORM){box.style.display='block';box.innerHTML='老师还没有设置飞书表单链接。内容已复制，请先保存好。';return}
-    var u=FEISHU_FORM+(FEISHU_FORM.indexOf('?')<0?'?':'&')+'prefill_'+encodeURIComponent('姓名')+'='+encodeURIComponent(S.name||'')+'&prefill_'+encodeURIComponent('学号')+'='+encodeURIComponent(S.sid||'')+'&prefill_'+encodeURIComponent('类型')+'='+encodeURIComponent(kind);
-    var c='&prefill_'+encodeURIComponent('内容')+'='+encodeURIComponent(text), full=(u+c).length<7000;
-    if(full)u+=c;
-    box.style.display='block';
-    box.innerHTML='✅ 正在打开飞书表单，'+(full?'内容已自动填好，':'请在“内容”一栏<b>长按→粘贴</b>（已复制），')+'可上传照片，最后点表单底部的“提交”。<br>没有自动打开？<a href="'+u+'" target="_blank" rel="noopener">点这里打开飞书表单</a>';
-    window.open(u,'_blank');
+    var label=b.textContent; b.disabled=true; b.textContent='正在提交…';
+    var msg='【'+kind+'】'+S.name+'（'+S.sid+'）\n提交时间：'+new Date().toLocaleString('zh-CN',{hour12:false})+'\n————————\n'+text;
+    fetch(FEISHU_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msg_type:'text',content:{text:msg}})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j&&j.code===0){box.style.display='block';box.innerHTML='✅ <b>提交成功！</b>老师已收到你的'+kind+'（'+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'）。修改后可以再次提交，老师以最后一次为准。';toast('提交成功')}
+      else throw new Error((j&&j.msg)||'失败');
+    }).catch(function(e){
+      copyText(text);box.style.display='block';box.innerHTML='⚠️ 提交没有成功（可能网络不好），请稍后再点一次。内容已复制，也可以直接发给老师。';
+    }).finally(function(){b.disabled=false;b.textContent=label});
   }});
   // tabs
   var order=["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "am", "pm"], btns=document.querySelectorAll('nav button');
