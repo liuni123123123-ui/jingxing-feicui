@@ -103,6 +103,7 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 
 .zone{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.zone div{background:#FFFDF9;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px}.zone b{color:var(--jade-d);display:block}
 @media(max-width:520px){.zone{grid-template-columns:1fr}}
+nav button[data-t=am],nav button[data-t=pm]{grid-column:span 2}
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
   <p>宝玉石2601班 · 认识实习 · 2026年12月30日</p>
   <div class="chips"><span class="chip">翠湖 · “一湖清翠·云南礼物”旗舰店</span><span class="chip">思考：宝玉石专业 + 旅游文创</span></div>
 </header>
-<nav id="nav"><button type="button" data-t="s1">门店</button><button type="button" data-t="s2">珠宝文创</button><button type="button" data-t="s3">认材质</button><button type="button" data-t="s4">方法</button><button type="button" data-t="s5">专业结合</button><button type="button" data-t="am">现场记录</button><button type="button" data-t="pm">调研报告</button></nav>
+<nav id="nav"><button type="button" data-t="s1">门店</button><button type="button" data-t="s2">珠宝文创</button><button type="button" data-t="s3">认材质</button><button type="button" data-t="s4">方法</button><button type="button" data-t="s5">专业结合</button><button type="button" data-t="am">上午现场记录</button><button type="button" data-t="pm">下午调研报告</button></nav>
 <main>
 <div class="card warn"><b>今天是“调研学生”，不是普通游客。</b>店里人多，<b>不大声喧哗、不堵通道</b>；拍照前先问店员能不能拍；商品看完放回原位，易碎的陶瓷、玉器不要随手拿起；请教店员时先说明身份，别耽误他们接待顾客。按时到集合点。</div>
 <div class="card tip" style="border-left-color:var(--jade)"><b style="color:var(--jade-d);font-size:17px">今天的核心问题</b><br>我们学的是<b>宝玉石鉴定与加工</b>，旅游文创是一个很大的市场。<b>我们的专业，能在旅游文创里做什么？</b><br>带着这个问题逛店，每看到一件珠宝文创，都想一想：它的材料、设计、加工、销售，哪一步用得上我们学的东西？</div>
@@ -141,7 +142,6 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 </div>
 <h3>常用的云南设计元素</h3>
 <div class="card">野生菌、瓦猫、孔雀、山茶花、红嘴鸥、翠湖荷花、东巴文、民族纹样（彝族、白族、傣族……）、茶马古道、大象……<br>调研时留意：<b>元素用得巧不巧？和材料配不配？</b></div>
-<div class="figs"><figure><img loading="lazy" src="img/c02_s055.jpg" alt="寓意是玉石饰品最重要的卖点"><figcaption>寓意是玉石饰品最重要的卖点</figcaption></figure><figure><img loading="lazy" src="img/c04_s012.jpg" alt="俏色巧雕：设计让材料“说故事”"><figcaption>俏色巧雕：设计让材料“说故事”</figcaption></figure><figure><img loading="lazy" src="img/c04_s020.jpg" alt="“节节高”等吉祥题材，适合做礼物"><figcaption>“节节高”等吉祥题材，适合做礼物</figcaption></figure></div>
 <div class="look"><b>到店看一看：</b>找一件你觉得“设计最用心”的珠宝文创，想想它好在哪里。</div>
 </section>
 
@@ -154,8 +154,7 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 <li><b>南红玛瑙</b>：保山是重要产地，红色的玉髓，常做成珠串和小雕件。</li>
 <li><b>琥珀</b>：腾冲是有名的琥珀交易地，原料主要来自缅甸。</li>
 </ul></div>
-<div class="figs"><figure><img loading="lazy" src="img/c02_s035.jpg" alt="腾冲的“翡翠城”：云南是翡翠的重要集散地"><figcaption>腾冲的“翡翠城”：云南是翡翠的重要集散地</figcaption></figure><figure><img loading="lazy" src="img/c07_s039.jpg" alt="黄龙玉：产自云南龙陵的石英质玉"><figcaption>黄龙玉：产自云南龙陵的石英质玉</figcaption></figure></div>
-<h3>金属工艺</h3>
+<div class="figs one"><figure><img loading="lazy" src="img/c07_s039.jpg" alt="黄龙玉：产自云南龙陵的石英质玉"><figcaption>黄龙玉：产自云南龙陵的石英质玉</figcaption></figure></div><h3>金属工艺</h3>
 <div class="card"><ul>
 <li><b>银饰</b>：大理鹤庆新华村的手工银器很有名。注意标签写的是“足银”“S925银”，还是只写“银饰”“藏银”（藏银多为合金，不是真银）。</li>
 <li><b>乌铜走银</b>：石屏的传统工艺，在乌黑的铜胎上刻花纹，再把熔化的银“走”进去，黑底银花。</li>
@@ -168,7 +167,6 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 <li>玉石饰品有没有<b>鉴定证书</b>？证书写的是“翡翠”还是“翡翠（处理）”？</li>
 <li>同类东西和<b>昨天景星</b>比，贵多少？多出来的钱买的是材料、设计、包装还是品牌？</li>
 </ul></div>
-<div class="figs"><figure><img loading="lazy" src="img/c06_s007.jpg" alt="A货、B货、C货：继续看证书和标签"><figcaption>A货、B货、C货：继续看证书和标签</figcaption></figure><figure><img loading="lazy" src="img/c08_s038.jpg" alt="店内灯光会影响玉石颜色，记得在自然光下对比"><figcaption>店内灯光会影响玉石颜色，记得在自然光下对比</figcaption></figure></div>
 </section>
 
 <section id="s4"><div class="chap">第4部分</div><h2><span class="n">4</span>怎么调研一件珠宝文创</h2>
@@ -206,12 +204,12 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 <li>云南有翡翠、黄龙玉、南红、琥珀、银器……这些<b>资源还能开发出什么新文创</b>？</li>
 <li>将来你想在这条链上的<b>哪个环节</b>工作？现在要学好哪些课？</li>
 </ul></div>
-<div class="figs"><figure><img loading="lazy" src="img/c04_s012.jpg" alt="设计让材料“说故事”：懂材料才能设计好"><figcaption>设计让材料“说故事”：懂材料才能设计好</figcaption></figure><figure><img loading="lazy" src="img/c06_s007.jpg" alt="鉴定和规范标注，是文创诚信的基础"><figcaption>鉴定和规范标注，是文创诚信的基础</figcaption></figure></div>
 <div class="look"><b>到店做一件事：</b>选一件珠宝文创，按①—⑥逐条想一想：这一步是谁做的？做得怎么样？我们专业能帮上什么忙？</div>
 </section>
 
-<section id="am"><div class="chap">实践</div><h2><span class="n">☀</span>现场调研记录</h2>
-<div class="card">边逛边记。填的内容会自动保存在你的手机浏览器里，不要清除浏览器数据。
+<section id="am"><div class="chap">实践</div><h2><span class="n">☀</span>上午：现场调研记录</h2>
+<div class="card"><b>先填姓名和学号</b>，再开始边逛边记。填的内容会自动保存在你的手机浏览器里，不要清除浏览器数据。
+<div class="row"><div><label>姓名</label><input type="text" data-k="name"></div><div><label>学号</label><input type="text" data-k="sid"></div></div>
 <div class="progress"><i id="bar"></i></div><div id="ptext" style="font-size:13px;color:var(--sub)"></div></div>
 <div class="card tip" style="margin-top:0"><b>今天现场只做一件事：找出和我们专业有结合的文创品。</b>任务一看到就勾；<b>任务二必须完成（至少3件）</b>；任务三是今天的重点。最后点“生成调研记录并提交”，再点“上传照片”。</div>
 
@@ -226,7 +224,7 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 <textarea data-k="t1n" placeholder="这些文创主要在哪个区？数量多不多？"></textarea></div>
 
 <div class="task"><h3>任务二　专业相关文创调查 <span class="badge">必做</span></h3>
-<p class="hintp">至少3件，尽量选不同材质、不同结合点。</p>
+<p class="hintp">至少3件，尽量选不同材质、不同结合点。每件商品下面可以直接点“📷 上传这件商品的照片”。</p>
 <div id="items"></div>
 <div class="btns"><button type="button" id="addItem">＋ 再加一件</button></div></div>
 
@@ -248,7 +246,7 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
 </div>
 </section>
 
-<section id="pm"><div class="chap">实践</div><h2><span class="n">✎</span>回校撰写调研报告</h2>
+<section id="pm"><div class="chap">实践</div><h2><span class="n">✎</span>下午：回校撰写调研报告</h2>
 <div class="card" style="margin-top:0">按提纲写，每部分参考提示和现场记录。点“生成调研报告并提交”，系统会把现场记录和下面写的内容合成一份报告发给老师。</div>
 <div class="task"><h3>一、调研概况</h3><p class="hintp">时间、地点、带队老师、调研目的。</p><textarea data-k="r1" placeholder="2026年12月30日，在刘妮、李德松老师带领下，宝玉石2601班到翠湖“一湖清翠·云南礼物”旗舰店，调研与珠宝相关的文创产品，思考宝玉石专业与旅游文创的结合……"></textarea></div>
 <div class="task"><h3>二、珠宝文创的陈列、品类与材质</h3><p class="hintp">找到了哪些和专业有关的文创、在哪里卖、用了什么材料、标签证书情况，参考任务一、二。</p><textarea data-k="r2"></textarea></div>
@@ -299,7 +297,8 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
       '<div><label>价格</label><input type="text" data-k="i'+i+'pr" placeholder="元"></div></div>'+
       '<div class="row"><div><label>标签/证书</label><select data-k="i'+i+'cert"><option></option><option>有鉴定证书</option><option>有标签无证书</option><option>无标签</option><option>未询问</option></select></div>'+
       '<div><label>和专业的结合点</label><select data-k="i'+i+'pk"><option></option><option>玉石材料</option><option>金属工艺</option><option>仿宝石材料</option><option>雕刻/镶嵌加工</option><option>宝玉石文化主题</option><option>鉴定与标注</option></select></div></div>'+
-      '<input type="text" data-k="i'+i+'note" placeholder="做得好的地方、可以更专业的地方、和景星比价……">';
+      '<input type="text" data-k="i'+i+'note" placeholder="做得好的地方、可以更专业的地方、和景星比价……">'+
+      '<div class="btns" style="margin-top:8px"><button type="button" class="phi" data-i="'+i+'" style="background:#C98B5B;padding:7px 14px;font-size:14px">📷 上传这件商品的照片</button></div>';
     items.appendChild(d);bind(d);
   }
   if(!S.n)S.n=3; for(var i=0;i<S.n;i++)addItem(i);
@@ -365,6 +364,12 @@ button.fs{background:#3370FF}button.ph{background:#C98B5B}
     box.innerHTML='📷 已打开飞书上传页面：在<b>“照片”</b>一栏点<b>“添加本地文件”</b>选好照片，再点最下方<b>“提交”</b>。传完返回本网页即可。<br>没有自动打开？<a href="'+u+'" target="_blank" rel="noopener" style="font-weight:bold">点这里上传照片</a>';
     var w=window.open(u,'_blank'); if(!w){location.href=u}
   }});
+  document.addEventListener('click',function(e){var b=e.target.closest('button.phi');if(!b)return;
+    if(!S.name||!S.sid){toast('请先在页面最上方填写姓名和学号');return}
+    var i=+b.dataset.i, nm=S['i'+i+'nm']||'', q=function(k,v){return 'prefill_'+encodeURIComponent(k)+'='+encodeURIComponent(v)};
+    var u=FEISHU_FORM+'?'+[q('姓名',S.name),q('学号',S.sid),q('类型','云南礼物商品照片'),q('内容','商品'+(i+1)+(nm?'：'+nm:''))].join('&');
+    var w=window.open(u,'_blank'); if(!w){location.href=u}
+  });
   // ---- 飞书提交（群机器人） ----
   var FEISHU_HOOK='https://open.feishu.cn/open-apis/bot/v2/hook/82c8f514-53b4-4e15-85e4-8f8aab79fe29';
   function copyText(t){var ta=document.getElementById('out');ta.value=t;var ok=false;try{ta.select();ok=document.execCommand('copy')}catch(e){}
