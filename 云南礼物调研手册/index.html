@@ -241,8 +241,7 @@ nav button[data-t=am],nav button[data-t=pm]{grid-column:span 2}
 <div class="task"><h3>随手记 <span class="badge">随时</span></h3>
 <textarea data-k="amNote" placeholder="店员的介绍、顾客的评价、让你意外的发现……"></textarea></div>
 <div class="card">
-<div class="row"><div><label>姓名</label><input type="text" data-k="name"></div><div><label>学号</label><input type="text" data-k="sid"></div></div>
-<div class="btns"><button type="button" id="genAm" style="display:none">生成调研记录</button><button type="button" class="fs" data-kind="云南礼物调研记录">生成调研记录并提交</button><button type="button" class="ph" data-kind="云南礼物照片">📷 上传照片</button></div><div class="fsbox" id="fsboxAm"></div><div class="fsbox" id="phAm"></div>
+<div class="btns" style="margin-top:0"><button type="button" id="genAm" style="display:none">生成调研记录</button><button type="button" class="fs" data-kind="云南礼物调研记录">生成调研记录并提交</button><button type="button" class="ph" data-kind="云南礼物照片">📷 上传照片</button></div><div class="fsbox" id="fsboxAm"></div><div class="fsbox" id="phAm"></div>
 </div>
 </section>
 
@@ -356,7 +355,7 @@ nav button[data-t=am],nav button[data-t=pm]{grid-column:span 2}
 
   var FEISHU_FORM='https://my.feishu.cn/share/base/form/shrc6yCqWTM4PiQ1wa7Q7DFhyDh';
   document.querySelectorAll('button.ph').forEach(function(b){b.onclick=function(){
-    if(!S.name||!S.sid){toast('请先在按钮上方填写姓名和学号');return}
+    if(!S.name||!S.sid){toast('请先填写姓名和学号（上午记录在页面最上方）');return}
     var kind=b.dataset.kind, box=document.getElementById(kind==='上午照片'?'phAm':'phPm');
     var q=function(k,v){return 'prefill_'+encodeURIComponent(k)+'='+encodeURIComponent(v)};
     var u=FEISHU_FORM+'?'+[q('姓名',S.name),q('学号',S.sid),q('类型',kind),q('内容',kind)].join('&');
@@ -376,7 +375,7 @@ nav button[data-t=am],nav button[data-t=pm]{grid-column:span 2}
     if(navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}return ok}
   document.querySelectorAll('button.fs').forEach(function(b){b.onclick=function(){
     var kind=b.dataset.kind;
-    if(!S.name||!S.sid){toast('请先在按钮上方填写姓名和学号');return}
+    if(!S.name||!S.sid){toast('请先填写姓名和学号（上午记录在页面最上方）');return}
     (kind==='云南礼物调研报告'?document.getElementById('gen'):document.getElementById('genAm')).click();
     var text=document.getElementById('out').value;
     var box=document.getElementById(kind==='云南礼物调研报告'?'fsbox':'fsboxAm');
